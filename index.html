@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Aunty Narjis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="birthday.css">
+</head>
+<body>
+
+  <div id="floaties" aria-hidden="true"></div>
+
+  <header id="progress" class="hidden">
+    <div class="bar"><div id="barFill"></div></div>
+    <div id="dots"></div>
+    <p id="stepText"></p>
+  </header>
+
+  <main>
+    <!-- Welcome screen -->
+    <section class="page active" id="welcome">
+      <div class="card">
+        <div class="crown">👑</div>
+        <p class="eyebrow">A royal surprise awaits</p>
+        <h1 class="script">Aunty Narjis</h1>
+        <p>Something beautiful has been made just for you.</p>
+        <div class="row-emoji">🌸 🎈 💜 🎈 🌸</div>
+        <div class="nav center"><button class="btn gold next">Open Your Surprise ✨</button></div>
+      </div>
+    </section>
+
+    <!-- Page 1: Calendar -->
+    <section class="page" id="page1">
+      <div class="card">
+        <h2>A Special Day for Someone Special!</h2>
+        <div class="calendar">
+          <div class="month">December</div>
+          <div class="weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="days" id="days"></div>
+        </div>
+        <p class="note">✨ 24 December: the day Aunty Narjis was gifted to the world ✨</p>
+        <div class="nav">
+          <button class="btn ghost prev">← Previous</button>
+          <button class="btn next">Continue →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 2: Cake -->
+    <section class="page" id="page2">
+      <div class="card">
+        <h2>Make a Wish</h2>
+        <div class="cake" id="cake">
+          <div class="candles">
+            <span class="candle"><i class="flame"></i></span>
+            <span class="candle"><i class="flame"></i></span>
+            <span class="candle"><i class="flame"></i></span>
+            <span class="candle"><i class="flame"></i></span>
+            <span class="candle"><i class="flame"></i></span>
+          </div>
+          <div class="tier top"></div>
+          <div class="tier middle"><span class="cake-name">NARJIS</span></div>
+          <div class="tier bottom">🌸 🌷 🌸 🌷 🌸</div>
+          <div class="plate"></div>
+        </div>
+        <button class="btn gold" id="blowBtn">Blow the Candles 🌬️</button>
+        <p class="message" id="wishText" aria-live="polite"></p>
+        <div class="nav">
+          <button class="btn ghost prev">← Previous</button>
+          <button class="btn next">Continue →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 3: Wheel -->
+    <section class="page" id="page3">
+      <div class="card">
+        <h2>Spin the Birthday Wheel</h2>
+        <div class="wheel-wrap">
+          <div class="pointer">▼</div>
+          <canvas id="wheel" width="600" height="600"></canvas>
+        </div>
+        <button class="btn gold" id="spinBtn">Spin 🎡</button>
+        <p class="message" id="wheelText" aria-live="polite">Spin to discover your surprise!</p>
+        <div class="nav">
+          <button class="btn ghost prev">← Previous</button>
+          <button class="btn next">Continue →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 4: Jar -->
+    <section class="page" id="page4">
+      <div class="card">
+        <h2>Jar of Blessings</h2>
+        <p>Tap a colourful note to open a blessing.</p>
+        <div class="jar-wrap">
+          <div class="lid"></div>
+          <div class="ribbon">🎀</div>
+          <div class="jar" id="jar"></div>
+        </div>
+        <div class="blessing" id="blessing" aria-live="polite">Your blessing will appear here 💌</div>
+        <div class="nav">
+          <button class="btn ghost prev">← Previous</button>
+          <button class="btn next">Continue →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 5: Gallery -->
+    <section class="page" id="page5">
+      <div class="card wide">
+        <h2>Beautiful Moments</h2>
+        <div class="gallery">
+          <figure class="polaroid" tabindex="0">
+            <div class="photo"><img src="images/1.jpg" alt="Aunty Narjis, picture 1"></div>
+            <figcaption>Grace in every smile 🌸</figcaption>
+          </figure>
+          <figure class="polaroid" tabindex="0">
+            <div class="photo"><img src="images/2.jpg" alt="Aunty Narjis, picture 2"></div>
+            <figcaption>A heart of gold 💛</figcaption>
+          </figure>
+          <figure class="polaroid" tabindex="0">
+            <div class="photo"><img src="images/3.jpg" alt="Aunty Narjis, picture 3"></div>
+            <figcaption>Shining bright ✨</figcaption>
+          </figure>
+          <figure class="polaroid" tabindex="0">
+            <div class="photo"><img src="images/4.jpg" alt="Aunty Narjis, picture 4"></div>
+            <figcaption>Forever inspiring 👑</figcaption>
+          </figure>
+        </div>
+        <div class="nav">
+          <button class="btn ghost prev">← Previous</button>
+          <button class="btn next">Continue →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 6: Letter -->
+    <section class="page" id="page6">
+      <div class="card">
+        <h2>A Letter for You</h2>
+        <div class="envelope" id="envelope">
+          <div class="env-back"></div>
+          <div class="paper">💌</div>
+          <div class="env-front"></div>
+          <div class="flap"></div>
+          <div class="seal">N</div>
+        </div>
+        <button class="btn gold" id="letterBtn">Open Your Letter</button>
+        <article class="letter" id="letter">
+          <h3 class="script">Dear Aunty Narjis,</h3>
+          <p>Happy Birthday! On this beautiful 24th of December, I want to pause and tell you how truly special you are.</p>
+          <p>Your kindness, patience and gentle way with people leave a mark that is not easily forgotten. You make ordinary days feel lighter, and your presence is a blessing to those around you.</p>
+          <p>I pray that Allah, the Most Merciful, grants you lasting happiness, complete health and peace of heart. May He bless every step you take, open doors of success for you, and protect you and your loved ones always.</p>
+          <p>May the year ahead bring answered prayers, beautiful surprises and countless reasons to smile. Thank you for being you.</p>
+          <p class="sign">With deep respect and warmest wishes 💜</p>
+        </article>
+        <div class="nav">
+          <button class="btn ghost prev">← Previous</button>
+          <button class="btn next">Continue →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 7: Scratch card -->
+    <section class="page" id="page7">
+      <div class="card">
+        <h2>Scratch to Reveal Your Birthday Surprise!</h2>
+        <div class="scratch-box" id="scratchBox">
+          <div class="scratch-prize">
+            <div class="big">🎁</div>
+            <h3>You are truly treasured!</h3>
+            <p>May your life be filled with joy, respect and endless blessings.</p>
+          </div>
+          <canvas id="scratch"></canvas>
+        </div>
+        <button class="btn ghost small" id="resetScratch">Reset Card ↺</button>
+        <p class="message" id="scratchText" aria-live="polite">Use your finger or mouse to scratch.</p>
+        <div class="nav">
+          <button class="btn ghost prev">← Previous</button>
+          <button class="btn next">Grand Surprise →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 8: Finale -->
+    <section class="page" id="page8">
+      <div class="card finale">
+        <div class="balloons">
+          <span class="balloon b1"></span><span class="balloon b2"></span><span class="balloon b3"></span>
+          <span class="balloon b4"></span><span class="balloon b5"></span>
+        </div>
+        <div class="row-emoji">⭐ 💖 👑 💖 ⭐</div>
+        <h1 class="grand">HAPPY BIRTHDAY<br><span>Aunty NARJIS!</span></h1>
+
+        <svg class="teddy" viewBox="0 0 220 240" role="img" aria-label="Teddy bear holding a gift">
+          <circle cx="60" cy="45" r="27" fill="#b9825a"/><circle cx="160" cy="45" r="27" fill="#b9825a"/>
+          <circle cx="60" cy="45" r="14" fill="#f4c2c2"/><circle cx="160" cy="45" r="14" fill="#f4c2c2"/>
+          <ellipse cx="65" cy="208" rx="34" ry="26" fill="#b9825a"/><ellipse cx="155" cy="208" rx="34" ry="26" fill="#b9825a"/>
+          <ellipse cx="110" cy="165" rx="62" ry="60" fill="#c9946a"/>
+          <circle cx="110" cy="85" r="62" fill="#c9946a"/>
+          <ellipse cx="110" cy="107" rx="30" ry="23" fill="#f8e1c8"/>
+          <circle cx="88" cy="78" r="7" fill="#3b2416"/><circle cx="132" cy="78" r="7" fill="#3b2416"/>
+          <circle cx="90" cy="76" r="2.5" fill="#fff"/><circle cx="134" cy="76" r="2.5" fill="#fff"/>
+          <ellipse cx="110" cy="98" rx="10" ry="7" fill="#3b2416"/>
+          <path d="M97 113 Q110 126 123 113" stroke="#3b2416" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="72" cy="100" r="9" fill="#f4a6b8" opacity=".7"/><circle cx="148" cy="100" r="9" fill="#f4a6b8" opacity=".7"/>
+          <rect x="70" y="148" width="80" height="65" rx="6" fill="#7b4bb3"/>
+          <rect x="64" y="140" width="92" height="18" rx="5" fill="#9b6bd3"/>
+          <rect x="103" y="140" width="14" height="73" fill="#e8c878"/>
+          <path d="M110 140 C80 110 75 145 110 140 C145 145 140 110 110 140Z" fill="#e8c878"/>
+          <ellipse cx="62" cy="172" rx="18" ry="24" fill="#b9825a" transform="rotate(-35 62 172)"/>
+          <ellipse cx="158" cy="172" rx="18" ry="24" fill="#b9825a" transform="rotate(35 158 172)"/>
+        </svg>
+
+        <div class="row-emoji">🌷 🌸 💐 🌸 🌷</div>
+        <p class="final-wish">May your life shine like gold, bloom like flowers and overflow with happiness. May every prayer of your heart be accepted, and may you always be healthy, successful and deeply loved. Have the most magical birthday, Aunty Narjis! 💜</p>
+        <div class="nav">
+          <button class="btn ghost prev">← Previous</button>
+          <button class="btn gold" id="celebrateBtn">Celebrate Again 🎆</button>
+          <button class="btn" id="restartBtn">Start Over ↺</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Picture viewer">
+    <button class="close" id="closeLightbox" aria-label="Close">×</button>
+    <figure>
+      <img id="lightboxImg" src="images/narjis1.jpg" alt="">
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
+  </div>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <script src="birthday.js"></script>
+</body>
+</html>
